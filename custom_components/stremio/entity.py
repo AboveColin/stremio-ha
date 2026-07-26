@@ -24,7 +24,10 @@ class StremioEntity(CoordinatorEntity[StremioCoordinator]):
         user = coordinator.data.user
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, user.id)},
-            name=f"Stremio ({user.display_name})",
+            # Deliberately not the email address: the device name prefixes
+            # every entity id, and the account already names the config entry.
+            # A second account simply becomes "Stremio 2".
+            name=MANUFACTURER,
             manufacturer=MANUFACTURER,
             model="Premium account" if user.is_premium else "Free account",
             configuration_url="https://web.stremio.com/",
