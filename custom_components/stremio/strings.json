@@ -2,20 +2,107 @@
     "config": {
         "step": {
             "user": {
+                "title": "Connect your Stremio account",
+                "description": "Log in with your Stremio credentials. Home Assistant stores the resulting auth key, not your password.",
                 "data": {
-                    "email": "Email Address",
+                    "email": "Email address",
                     "password": "Password"
-                },
-                "description": "Welcome to the Stremio integration! 🎬\n\nPlease log in with your Stremio credentials to synchronize your library, track your 'Continue Watching' progress, and control your cloud player directly from Home Assistant."
+                }
+            },
+            "reauth_confirm": {
+                "title": "Stremio session expired",
+                "description": "Stremio rejected the stored auth key for {email}. Enter the password again to sign back in.",
+                "data": {
+                    "password": "Password"
+                }
             }
         },
         "error": {
-            "cannot_connect": "Failed to connect to Stremio API",
+            "cannot_connect": "Failed to connect to the Stremio API",
             "invalid_auth": "Invalid email or password",
             "unknown": "Unexpected error"
         },
         "abort": {
-            "already_configured": "This auth key is already configured."
+            "already_configured": "This Stremio account is already configured.",
+            "reauth_successful": "Stremio was successfully re-authenticated.",
+            "reauth_unsupported": "This entry was created by an older version that did not store your email address. Remove it and add the integration again."
         }
-    }
+    },
+    "entity": {
+        "binary_sensor": {
+            "premium": {
+                "name": "Premium"
+            },
+            "trakt_connected": {
+                "name": "Trakt connected"
+            },
+            "watching": {
+                "name": "Watching"
+            }
+        },
+        "sensor": {
+            "now_watching": {
+                "name": "Now watching"
+            },
+            "watch_progress": {
+                "name": "Watch progress"
+            },
+            "continue_watching": {
+                "name": "Continue watching"
+            },
+            "next_episode": {
+                "name": "Next episode"
+            },
+            "upcoming_episodes": {
+                "name": "Upcoming episodes"
+            },
+            "imdb_rating": {
+                "name": "IMDb rating"
+            },
+            "library_size": {
+                "name": "Library size"
+            },
+            "movies": {
+                "name": "Movies"
+            },
+            "series": {
+                "name": "Series"
+            },
+            "channels": {
+                "name": "Channels"
+            },
+            "completed": {
+                "name": "Completed"
+            },
+            "watch_time": {
+                "name": "Watch time"
+            },
+            "latest_addition": {
+                "name": "Latest addition"
+            },
+            "new_episodes": {
+                "name": "New episodes"
+            },
+            "addons": {
+                "name": "Addons"
+            }
+        }
+    },
+    "services": {
+        "get_streams": {
+            "name": "Get streams",
+            "description": "Asks the installed Stremio addons for playable streams for a title and returns them.",
+            "fields": {
+                "type": {
+                    "name": "Content type",
+                    "description": "The Stremio content type of the title."
+                },
+                "id": {
+                    "name": "Content ID",
+                    "description": "The Stremio content ID. Usually an IMDb ID, with season and episode appended for a series episode (for example tt0903747:4:12)."
+                }
+            }
+        }
+    },
+    "title": "Stremio"
 }
