@@ -95,18 +95,24 @@ Stremio later invalidates the session, a reauth prompt asks for the password aga
 
 1.0.0 is a rewrite, and some entities changed:
 
-- The separate **Cast**, **Director**, **IMDb Rating**, **Genres** and **Description**
-  text sensors are gone. Their values are attributes of **Now watching** (IMDb rating
-  also remains a numeric sensor of its own). Long text no longer risks hitting Home
-  Assistant's 255-character state limit.
+- The separate **Cast**, **Director**, **Genres** and **Description** text sensors are
+  gone. Their values are attributes of **Now watching**. Long text no longer risks
+  hitting Home Assistant's 255-character state limit.
 - The **media browser (media source)** was removed. It listed your library but could not
   actually resolve anything playable.
-- The **user name/email sensors** were removed; the account is the device, and premium
-  and Trakt status are binary sensors.
+- The **user** sensor was removed. Premium and Trakt status are binary sensors.
 - Season and episode numbers are now correct. Stremio's API always reports `0` for both,
   so they are parsed out of the watched video id.
-- Entities are now named by Home Assistant's translation system, so entity IDs may
-  differ from 0.1.x. Check any dashboards and automations after upgrading.
+- **Movies**, **Series**, **Library size**, **Total watch time**, **Latest addition**, the
+  addon count, the IMDb rating and the current title keep their entity IDs and history.
+  Entities that are new in 1.0.0 get their entity ID from their new name.
+- `media_player` reports `paused` for an unfinished title that you are not watching now, and
+  `idle` when there is none. 0.1.x reported `idle` and `off`.
+- The first start stores the email address of your account, so that you can log in again when
+  the session expires. If the session has expired before you upgrade, remove the entry and
+  add it again.
+
+Home Assistant 2025.3 or newer is required.
 
 ## Troubleshooting
 

@@ -29,6 +29,7 @@ class StremioConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the Stremio config flow."""
 
     VERSION = 1
+    MINOR_VERSION = 2
 
     def __init__(self) -> None:
         """Initialise the flow."""
@@ -91,7 +92,8 @@ class StremioConfigFlow(ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             if not email:
-                # Entries created before 0.2.0 never stored the email address.
+                # 0.1.0 did not store the email address. The first start of a
+                # newer version adds it, unless the session had expired by then.
                 return self.async_abort(reason="reauth_unsupported")
             try:
                 auth_key, _ = await self._async_authenticate(

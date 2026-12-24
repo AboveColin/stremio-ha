@@ -22,6 +22,7 @@ from .const import (
     SERVICE_GET_STREAMS,
 )
 from .coordinator import StremioCoordinator
+from .migration import async_complete_entry, async_migrate_entities
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -41,6 +42,14 @@ GET_STREAMS_SCHEMA = vol.Schema(
 )
 
 
+async def async_migrate_entry(hass: HomeAssistant, entry: StremioConfigEntry) -> bool:
+    """Bring an entry of an older version up to date."""
+    if entry.version == 1 and entry.minor_version < 2:
+        async_migrate_entities(hass, entry)
+        hass.config_entries.async_update_entry(entry, minor_version=2)
+    return True
+
+
 async def async_setup_entry(hass: HomeAssistant, entry: StremioConfigEntry) -> bool:
     """Set up Stremio from a config entry."""
     client = StremioAPIClient(
@@ -58,6 +67,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: StremioConfigEntry) -> b
         raise ConfigEntryNotReady(f"Cannot reach Stremio: {err}") from err
 
     entry.runtime_data = coordinator
+    async_complete_entry(hass, entry, coordinator.data.user)
 
     _async_register_services(hass)
 

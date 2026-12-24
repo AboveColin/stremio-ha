@@ -1,0 +1,108 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Verbind je Stremio-account",
+                "description": "Log in met je Stremio-gegevens. Home Assistant bewaart de sleutel die daaruit komt, niet je wachtwoord.",
+                "data": {
+                    "email": "E-mailadres",
+                    "password": "Wachtwoord"
+                }
+            },
+            "reauth_confirm": {
+                "title": "De Stremio-sessie is verlopen",
+                "description": "Stremio accepteert de opgeslagen sleutel van {email} niet meer. Vul het wachtwoord opnieuw in om weer in te loggen.",
+                "data": {
+                    "password": "Wachtwoord"
+                }
+            }
+        },
+        "error": {
+            "cannot_connect": "De API van Stremio is niet bereikbaar",
+            "invalid_auth": "Het e-mailadres of wachtwoord klopt niet",
+            "unknown": "Onverwachte fout"
+        },
+        "abort": {
+            "already_configured": "Dit Stremio-account is al ingesteld.",
+            "reauth_successful": "Je bent opnieuw ingelogd bij Stremio.",
+            "reauth_unsupported": "Dit account is ingesteld met een oudere versie, die je e-mailadres niet bewaarde. Verwijder het en voeg de integratie opnieuw toe."
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "premium": {
+                "name": "Premium"
+            },
+            "trakt_connected": {
+                "name": "Trakt gekoppeld"
+            },
+            "watching": {
+                "name": "Aan het kijken"
+            }
+        },
+        "sensor": {
+            "now_watching": {
+                "name": "Nu aan het kijken"
+            },
+            "watch_progress": {
+                "name": "Voortgang"
+            },
+            "continue_watching": {
+                "name": "Verder kijken"
+            },
+            "next_episode": {
+                "name": "Volgende aflevering"
+            },
+            "upcoming_episodes": {
+                "name": "Komende afleveringen"
+            },
+            "imdb_rating": {
+                "name": "IMDb-score"
+            },
+            "library_size": {
+                "name": "Bibliotheek"
+            },
+            "movies": {
+                "name": "Films"
+            },
+            "series": {
+                "name": "Series"
+            },
+            "channels": {
+                "name": "Kanalen"
+            },
+            "completed": {
+                "name": "Uitgekeken"
+            },
+            "watch_time": {
+                "name": "Kijktijd"
+            },
+            "latest_addition": {
+                "name": "Laatst toegevoegd"
+            },
+            "new_episodes": {
+                "name": "Nieuwe afleveringen"
+            },
+            "addons": {
+                "name": "Add-ons"
+            }
+        }
+    },
+    "services": {
+        "get_streams": {
+            "name": "Streams ophalen",
+            "description": "Vraagt de geïnstalleerde Stremio-add-ons om afspeelbare streams voor een titel en geeft ze terug.",
+            "fields": {
+                "type": {
+                    "name": "Soort",
+                    "description": "De Stremio-soort van de titel."
+                },
+                "id": {
+                    "name": "ID",
+                    "description": "De Stremio-ID van de titel. Meestal een IMDb-ID, met seizoen en aflevering erachter voor een aflevering van een serie (bijvoorbeeld tt0903747:4:12)."
+                }
+            }
+        }
+    },
+    "title": "Stremio"
+}
